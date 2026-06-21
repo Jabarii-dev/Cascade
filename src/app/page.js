@@ -1103,7 +1103,7 @@ export default function Home() {
           </header>
 
           {/* Main Workspace layout */}
-          <div className="workspace-grid">
+          <div className={`workspace-grid ${phase !== 'idle' ? 'debate-active' : ''}`}>
             
             {/* Left Column Controls */}
             <aside className="control-panel">

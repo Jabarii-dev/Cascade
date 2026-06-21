@@ -1203,34 +1203,7 @@ body {
   text-decoration: underline;
 }
 
-/* Mobile responsive adjustments */
-@media (max-width: 640px) {
-  .app-container {
-    padding: 16px 12px;
-    gap: 16px;
-  }
-  .app-header {
-    padding: 12px 16px;
-  }
-  .panel-card {
-    padding: 16px;
-  }
-  .verdict-card {
-    padding: 20px 16px;
-  }
-  .agents-grid {
-    grid-template-columns: 1fr;
-  }
-  .verdict-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .verdict-badge-wrapper {
-    width: 100%;
-    justify-content: space-between;
-    flex-wrap: wrap;
-  }
-}
+/* Mobile responsive adjustments consolidated at bottom of stylesheet */
 
 /* App Wrapper & Layout Transitions */
 .app-wrapper {
@@ -1600,5 +1573,294 @@ body {
   }
   50% {
     box-shadow: 0 0 30px rgba(0, 242, 254, 0.7), 0 0 15px rgba(165, 94, 234, 0.5);
+  }
+}
+
+/* ==========================================================================
+   Comprehensive Device Responsiveness (Mobile, Tablet, Desktop)
+   ========================================================================== */
+
+/* --- Tablet / Small Laptop Viewports (1024px and below) --- */
+@media (max-width: 1024px) {
+  .workspace-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+  }
+  
+  /* Dynamic ordering on mobile/tablet when debate starts: moves output panel to top */
+  .workspace-grid.debate-active .debate-arena {
+    order: 1;
+  }
+  .workspace-grid.debate-active .control-panel {
+    order: 2;
+  }
+}
+
+/* --- Mobile Landscape / Large Portrait Viewports (768px and below) --- */
+@media (max-width: 768px) {
+  .verdict-body-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+  
+  .landing-hero {
+    padding: 60px 16px 40px;
+  }
+  
+  .landing-hero h1 {
+    font-size: clamp(28px, 5.5vw, 44px) !important;
+    line-height: 1.2;
+  }
+  
+  .hero-subtitle {
+    margin-bottom: 28px;
+  }
+  
+  .features-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+    gap: 16px;
+  }
+  
+  .steps-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+  
+  .step-item {
+    max-width: 320px;
+  }
+  
+  .landing-features,
+  .landing-steps {
+    padding: 40px 16px;
+  }
+}
+
+/* --- Standard Mobile Portrait Viewports (640px and below) --- */
+@media (max-width: 640px) {
+  .app-container {
+    padding: 12px 10px !important;
+    gap: 14px;
+  }
+  
+  /* App Header Responsiveness */
+  .app-header {
+    flex-direction: column;
+    align-items: stretch !important;
+    padding: 16px !important;
+    gap: 14px !important;
+  }
+  
+  .app-header .logo-section {
+    justify-content: center;
+  }
+  
+  /* Align offline badge & user info center/full-width */
+  .app-header > div:last-child {
+    margin-left: 0 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100%;
+    gap: 10px !important;
+  }
+  
+  .user-profile-badge {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+  }
+
+  /* Landing Header Responsiveness */
+  .landing-header {
+    flex-direction: column;
+    align-items: center !important;
+    padding: 16px !important;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  
+  .landing-header-actions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .landing-header-actions button {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  /* Control Panel & Cards adjustments */
+  .panel-card {
+    padding: 16px !important;
+  }
+  
+  .panel-title {
+    font-size: 16px;
+    padding-bottom: 8px;
+  }
+
+  /* Arena Header Phase Status */
+  .arena-header-status {
+    flex-direction: column;
+    align-items: center !important;
+    text-align: center;
+    gap: 12px !important;
+    padding: 12px 16px !important;
+  }
+  
+  .phase-indicators {
+    width: 100%;
+    justify-content: space-around !important;
+    gap: 4px !important;
+  }
+  
+  .phase-indicator {
+    font-size: 11px !important;
+    gap: 4px !important;
+  }
+  
+  /* Agent Card Board */
+  .agents-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+  
+  .agent-card {
+    min-height: 340px !important;
+    padding: 16px !important;
+    gap: 12px;
+  }
+  
+  .agent-avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+  
+  .agent-name {
+    font-size: 15px;
+  }
+  
+  .agent-role {
+    font-size: 10.5px;
+  }
+  
+  .agent-tabs-container {
+    min-height: 220px !important;
+  }
+
+  /* Verdict Synthesis Card */
+  .verdict-card {
+    padding: 20px 16px !important;
+    gap: 18px;
+  }
+  
+  .verdict-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 16px !important;
+    padding-bottom: 16px !important;
+  }
+  
+  .verdict-title-section {
+    text-align: center;
+  }
+  
+  .verdict-title-section h2 {
+    font-size: 22px !important;
+  }
+  
+  .verdict-badge-wrapper {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100%;
+    gap: 12px !important;
+  }
+  
+  .verdict-badge {
+    justify-content: center;
+    font-size: 18px !important;
+    padding: 8px 16px !important;
+  }
+  
+  .confidence-gauge-container {
+    width: 100% !important;
+  }
+
+  .verdict-one-liner {
+    font-size: 14px !important;
+    padding: 12px !important;
+  }
+  
+  .verdict-section-block {
+    padding: 14px !important;
+  }
+  
+  .verdict-section-title {
+    font-size: 14px !important;
+  }
+  
+  .verdict-list li {
+    font-size: 12.5px !important;
+  }
+}
+
+/* --- Extremely Small Viewports (480px and below) --- */
+@media (max-width: 480px) {
+  .landing-page-container {
+    padding: 12px !important;
+  }
+
+  .landing-hero h1 {
+    font-size: 26px !important;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding: 0 16px;
+    gap: 12px;
+  }
+  
+  .btn-hero {
+    width: 100%;
+    text-align: center;
+    padding: 12px 24px !important;
+  }
+
+  /* Auth Modal responsiveness */
+  .auth-overlay {
+    padding: 12px;
+  }
+  
+  .auth-container {
+    padding: 20px 16px !important;
+    max-width: 100%;
+  }
+  
+  .auth-header h2 {
+    font-size: 20px;
+  }
+  
+  /* Agent Tab buttons scaling */
+  .agent-tab-btn {
+    font-size: 11px !important;
+    padding: 6px 8px !important;
+  }
+  
+  /* Verdict panel action buttons stretch */
+  .verdict-header button {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .verdict-header div[style*="display: flex"] {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px !important;
   }
 }
